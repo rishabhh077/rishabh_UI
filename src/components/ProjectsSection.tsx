@@ -44,6 +44,7 @@ function Card({ p, i, total, progress }: { p: Project; i: number; total: number;
                 <ArrowUpRight size={16} strokeWidth={2} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
+              {p.code && (
               <a
                 href={p.code}
                 target="_blank"
@@ -54,6 +55,7 @@ function Card({ p, i, total, progress }: { p: Project; i: number; total: number;
                 Code
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
+              )}
             </div>
           </div>
 
@@ -91,7 +93,7 @@ export default function ProjectsSection() {
       <div className="mx-auto flex max-w-[1400px] items-end justify-between gap-6 px-5 sm:px-8 lg:px-12">
         <div>
           <h2 className="silver text-[clamp(3.6rem,13vw,10rem)] font-black uppercase leading-[0.88] tracking-[-0.035em]">Projects</h2>
-          <p className="mt-6 max-w-[44ch] text-lg font-light leading-relaxed text-ash">Three I'd show first. Every one of them is live; click through and try it.</p>
+          <p className="mt-6 max-w-[44ch] text-lg font-light leading-relaxed text-ash">Four I'd show first. Every one of them is live; click through and try it.</p>
         </div>
         <ShinigamiSlot id="projects" className="hidden h-[280px] w-[220px] lg:block" priority={1} />
       </div>

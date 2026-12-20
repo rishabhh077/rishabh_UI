@@ -134,7 +134,39 @@ function List() {
   )
 }
 
-const MOTIFS: Record<CoverKind, () => React.ReactElement> = { scan: Scan, vault: Vault, globe: Globe, meter: Meter, rag: Rag, list: List }
+function Qna() {
+  const qs = ['Explain your phishing model.', 'Why AES-GCM over AES-CBC?', 'How did you split work at SIH?']
+  return (
+    <g fontFamily="Kanit, sans-serif">
+      <g transform="translate(46 70)">
+        <rect width="130" height="170" rx="12" fill="#141416" stroke={DIM} />
+        <circle cx="30" cy="32" r="12" fill="none" stroke={BONE} strokeWidth="2" />
+        <rect x="52" y="24" width="56" height="6" rx="3" fill={BONE} />
+        <rect x="52" y="36" width="38" height="5" rx="2.5" fill="rgba(235,229,216,0.35)" />
+        {[0, 1, 2, 3, 4, 5].map((l) => (
+          <rect key={l} x="18" y={66 + l * 16} width={94 - (l % 3) * 18} height="5" rx="2.5" fill="rgba(235,229,216,0.25)" />
+        ))}
+        <rect x="18" y="146" width="44" height="12" rx="6" fill="none" stroke={RED} />
+      </g>
+      <path d="M186 155h34" stroke={BONE} strokeWidth="2" strokeDasharray="4 6" />
+      <path d="M216 149l8 6-8 6" fill="none" stroke={BONE} strokeWidth="2" />
+      {qs.map((q, i) => (
+        <g key={q} transform={`translate(236 ${70 + i * 58})`}>
+          <rect width="222" height="46" rx="12" fill={i === 0 ? 'rgba(227,38,28,0.12)' : 'rgba(235,229,216,0.05)'} stroke={i === 0 ? RED : DIM} />
+          <text x="14" y="20" fill={i === 0 ? RED : 'rgba(235,229,216,0.45)'} fontSize="11" fontWeight="600" letterSpacing="2">{`Q${i + 1}`}</text>
+          <text x="14" y="36" fill={i === 0 ? BONE : 'rgba(235,229,216,0.65)'} fontSize="13">{q}</text>
+        </g>
+      ))}
+      <text x="46" y="300" fill="rgba(235,229,216,0.6)" fontSize="15">mock interview score</text>
+      <rect x="46" y="314" width="300" height="10" rx="5" fill="rgba(235,229,216,0.08)" />
+      <rect x="46" y="314" width="246" height="10" rx="5" fill={BONE} />
+      <rect x="282" y="314" width="10" height="10" rx="5" fill={RED} />
+      <text x="458" y="326" textAnchor="end" fill={BONE} fontSize="40" fontWeight="700">8.2</text>
+    </g>
+  )
+}
+
+const MOTIFS: Record<CoverKind, () => React.ReactElement> = { scan: Scan, vault: Vault, globe: Globe, meter: Meter, rag: Rag, list: List, qna: Qna }
 
 export default function ProjectCover({ kind, className = '' }: { kind: CoverKind; className?: string }) {
   const Motif = MOTIFS[kind]

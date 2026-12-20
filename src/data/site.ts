@@ -50,7 +50,7 @@ export const SERVICES = [
   { n: '05', title: 'Web Design', body: 'Responsive, accessible interfaces in React and TypeScript, designed, built and shipped live rather than left in a mockup.' },
 ]
 
-export type CoverKind = 'scan' | 'vault' | 'globe' | 'meter' | 'rag' | 'list'
+export type CoverKind = 'scan' | 'vault' | 'globe' | 'meter' | 'rag' | 'list' | 'qna'
 
 export type Project = {
   n: string
@@ -59,7 +59,8 @@ export type Project = {
   blurb: string
   tech: string[]
   live: string
-  code: string
+  /** repository URL; the Code button is hidden when absent */
+  code?: string
   cover: CoverKind
   /** a real artefact from the project, shown beside the cover */
   image?: { src: string; alt: string }
@@ -70,6 +71,17 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     n: '01',
+    title: 'Resume Question Generator',
+    category: 'Generative AI · Web app',
+    blurb: 'Upload a resume and get the interview questions recruiters are likely to ask, with tailored sample answers, a job-description match score and AI-scored mock interviews.',
+    tech: ['React', 'Tailwind CSS', 'Express', 'Claude API'],
+    live: 'https://resumeqna.vercel.app',
+    code: 'https://github.com/rishabhh077/resume_questions',
+    cover: 'qna',
+    facts: ['10 categories', 'Scored mocks'],
+  },
+  {
+    n: '02',
     title: 'Phishing Website Detection',
     category: 'Machine learning · Security',
     blurb: 'Flags phishing websites from their URLs. Trained and tested on 400,000+ real URLs at about 91% accuracy, shipped as a Streamlit app and a CLI.',
@@ -81,7 +93,7 @@ export const PROJECTS: Project[] = [
     facts: ['400K+ URLs', '~91% accuracy'],
   },
   {
-    n: '02',
+    n: '03',
     title: 'Password Vault',
     category: 'Applied cryptography · Web',
     blurb: 'A password manager that runs entirely in the browser: AES-256-GCM with a PBKDF2-derived key (600K iterations), recovery-key wrapping and a 5-minute auto-lock.',
@@ -92,7 +104,7 @@ export const PROJECTS: Project[] = [
     facts: ['AES-256-GCM', 'PBKDF2 · 600K'],
   },
   {
-    n: '03',
+    n: '04',
     title: 'BlueNexus · SIH 2026',
     category: '3D web · Team project',
     blurb: 'A 3D platform that visualizes real INCOIS ocean data and Argo float observations. I built the React, TypeScript and Three.js frontend and contributed to the FastAPI backend.',
@@ -118,6 +130,7 @@ export type MarqueeItem =
 // project images plus designed covers for each live project.
 export const MARQUEE: MarqueeItem[][] = [
   [
+    { kind: 'cover', cover: 'qna', label: 'Resume Question Generator', meta: 'React · Claude API' },
     { kind: 'cover', cover: 'scan', label: 'Phishing Website Detection', meta: 'scikit-learn · Streamlit' },
     { kind: 'cover', cover: 'vault', label: 'Password Vault', meta: 'Web Crypto API' },
     { kind: 'image', src: asset('projects/phish-features.jpg'), label: 'Phishing model · feature importance', alt: 'Feature-importance bar chart from the phishing detection model' },
@@ -128,6 +141,7 @@ export const MARQUEE: MarqueeItem[][] = [
     { kind: 'cover', cover: 'rag', label: 'College Query Chatbot', meta: 'RAG · Gemini' },
     { kind: 'image', src: asset('projects/portfolio-v1.jpg'), label: 'Portfolio v1', alt: 'Social card of the previous portfolio: Rishabh Prajapati, web development, AI and cybersecurity' },
     { kind: 'cover', cover: 'list', label: 'Wordlist Generator', meta: 'Pattern lab' },
+    { kind: 'cover', cover: 'qna', label: 'Resume Question Generator', meta: 'Mock interviews' },
     { kind: 'cover', cover: 'vault', label: 'Password Vault', meta: 'AES-256-GCM' },
     { kind: 'cover', cover: 'globe', label: 'BlueNexus · SIH 2026', meta: 'Argo floats' },
   ],
